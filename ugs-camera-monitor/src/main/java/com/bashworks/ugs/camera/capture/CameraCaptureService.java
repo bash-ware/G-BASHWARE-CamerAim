@@ -14,6 +14,13 @@ public final class CameraCaptureService implements AutoCloseable {
     private final ExecutorService captures = daemonExecutor("cameraim-capture");
     private final ExecutorService scans = daemonExecutor("cameraim-scan");
     private final StringBuilder diagnostics = new StringBuilder();
+    private boolean lanEnabled;
+
+    public synchronized void setLanEnabled(boolean enabled) {
+        lanEnabled = enabled;
+        if (!enabled) LanCameraFrame.clear();
+    }
+
     private long generation;
     private long scanGeneration;
     private volatile boolean running;
@@ -87,6 +94,7 @@ public final class CameraCaptureService implements AutoCloseable {
             throw new IllegalArgumentException("Invalid preview frame rate");
         }
         long token = ++generation;
+        LanCameraFrame.clear();
         if (activeCapture != null) activeCapture.cancel();
         running = true;
         publish(token, "Starting camera at " + label(size) + "…");
@@ -110,14 +118,15 @@ public final class CameraCaptureService implements AutoCloseable {
                 publish(token, "Starting camera: " + mode.label() + "…");
                 backend.configureCapture(helper, device, mode, previewRate);
                 while (isActive(token)) {
-                    BufferedImage frame = helper.readFrame(size);
+                    var frame = helper.readFrame(size);
                     synchronized (this) {
                         if (generation != token) return;
                         if (!deliveredFrame) {
                             deliveredFrame = true;
                             publish(token, "Camera active: " + mode.label() + " | Preview max " + previewRate + " fps");
                         }
-                        onFrame.accept(frame);
+                        if (lanEnabled) LanCameraFrame.publish(frame.jpeg());
+                        onFrame.accept(frame.image());
                     }
                 }
                 return;
@@ -135,6 +144,7 @@ public final class CameraCaptureService implements AutoCloseable {
         synchronized (this) {
             if (generation != token) return;
             running = false;
+            LanCameraFrame.clear();
             publish(token, "Camera error: " + concise(lastError) + " Use Copy diagnostics for details.");
         }
     }
@@ -144,6 +154,7 @@ public final class CameraCaptureService implements AutoCloseable {
     public synchronized void stop() {
         generation++;
         running = false;
+        LanCameraFrame.clear();
         if (activeCapture != null) activeCapture.cancel();
         activeCapture = null;
         publish(generation, "Camera stopped");

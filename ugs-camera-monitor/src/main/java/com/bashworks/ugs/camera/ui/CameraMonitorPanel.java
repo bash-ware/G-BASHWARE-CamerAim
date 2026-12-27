@@ -194,6 +194,14 @@ public final class CameraMonitorPanel extends JPanel implements AutoCloseable {
         JPanel heading = new JPanel(new BorderLayout(8, 0));
         heading.add(new JLabel(PluginInfo.TITLE), BorderLayout.WEST);
         JPanel actions = new JPanel(new FlowLayout(FlowLayout.RIGHT, 6, 0));
+        JCheckBox share = new JCheckBox("Share on LAN", preferences.getBoolean("shareLan", false));
+        share.setToolTipText("Share live camera video with anyone who can reach Job Manager. Freeze affects only the local preview.");
+        camera.setLanEnabled(share.isSelected());
+        share.addActionListener(event -> {
+            camera.setLanEnabled(share.isSelected());
+            preferences.putBoolean("shareLan", share.isSelected());
+        });
+        actions.add(share);
         JButton copy = new JButton("Copy diagnostics");
         copy.addActionListener(event -> {
             java.awt.Toolkit.getDefaultToolkit().getSystemClipboard().setContents(

@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.4.0 - 2026-12-27
+
+- Add **Share on LAN** for live camera frames in the Job Manager 1.7.0 dashboard. Sharing is off by default. Anyone who can reach the server can view shared video.
+
 ## 2.3.2 - 2026-11-27
 
 - Automatically start the camera when CamerAim opens and remember the camera and resolution selected at manual start.

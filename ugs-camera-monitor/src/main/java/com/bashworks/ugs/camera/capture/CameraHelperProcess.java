@@ -74,9 +74,11 @@ final class CameraHelperProcess implements AutoCloseable {
         return line.toString(StandardCharsets.UTF_8);
     }
 
-    BufferedImage readFrame(Dimension expected) throws IOException {
+    record Frame(BufferedImage image, byte[] jpeg) {}
+
+    Frame readFrame(Dimension expected) throws IOException {
         try {
-            BufferedImage frame = decodeFrame(input, expected);
+            Frame frame = readJpeg(input, expected);
             lastProgress = System.nanoTime();
             timeoutNanos = TimeUnit.SECONDS.toNanos(15);
             return frame;
@@ -86,6 +88,10 @@ final class CameraHelperProcess implements AutoCloseable {
     }
 
     static BufferedImage decodeFrame(DataInputStream input, Dimension expected) throws IOException {
+        return readJpeg(input, expected).image();
+    }
+
+    private static Frame readJpeg(DataInputStream input, Dimension expected) throws IOException {
         int length = Integer.reverseBytes(input.readInt());
         if (length < 4 || length > 24 * 1024 * 1024) {
             throw new IOException("Invalid camera frame length: " + length);
@@ -104,7 +110,7 @@ final class CameraHelperProcess implements AutoCloseable {
                     throw new IOException("Camera returned " + width + " × " + height + " instead of "
                             + expected.width + " × " + expected.height);
                 }
-                return decoder.read(0);
+                return new Frame(decoder.read(0), jpeg);
             } finally { decoder.dispose(); }
         }
     }
