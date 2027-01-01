@@ -1,19 +1,19 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 
 <!DOCTYPE module_updates PUBLIC "-//NetBeans//DTD Autoupdate Catalog 2.8//EN" "https://netbeans.apache.org/dtds/autoupdate-catalog-2_8.dtd">
-<module_updates timestamp="48/55/10/27/12/2026">
+<module_updates timestamp="55/31/14/01/01/2027">
 
 
 
-<module codenamebase="com.willwinder.ugs.platform.plugin.camera.monitor" distribution="https://raw.githubusercontent.com/bash-ware/G-BASHWARE-CamerAim/update-center/ugs-platform-plugin-camera-monitor-2.4.0.nbm" downloadsize="105978" homepage="https://github.com/bash-ware/G-BASHWARE-CamerAim" license="36074ADE" moduleauthor="G-BASHWARE" needsrestart="false" releasedate="2026/12/27" targetcluster="ugsplatform">
+<module codenamebase="com.willwinder.ugs.platform.plugin.camera.monitor" distribution="https://raw.githubusercontent.com/bash-ware/G-BASHWARE-CamerAim/update-center/ugs-platform-plugin-camera-monitor-3.0.0.nbm" downloadsize="179223" homepage="https://github.com/bash-ware/G-BASHWARE-CamerAim" license="555968FC" moduleauthor="G-BASHWARE" needsrestart="false" releasedate="2027/01/01" targetcluster="ugsplatform">
         
-    <manifest AutoUpdate-Essential-Module="false" OpenIDE-Module="com.willwinder.ugs.platform.plugin.camera.monitor" OpenIDE-Module-Display-Category="G-BASHWARE" OpenIDE-Module-Implementation-Version="2.4.0" OpenIDE-Module-Java-Dependencies="Java &gt; 11" OpenIDE-Module-Long-Description="&lt;p&gt;G-BASHWARE CamerAim adds an isolated Windows camera view, a precise crosshair with a 3-by-3-pixel open center, digital zoom, display rotation, and guarded camera-to-tool XY positioning to UGS Platform.&lt;/p&gt;" OpenIDE-Module-Module-Dependencies="com.willwinder.ugs.platform.ugslib &gt; 2.0.0.2024.03.08.07.26, org.netbeans.api.annotations.common/1 &gt; 1.48, org.openide.awt &gt; 7.88, org.openide.windows &gt; 6.97, org.openide.util &gt; 9.28, org.openide.util.lookup &gt; 8.54, org.netbeans.modules.autoupdate.services &gt; 1.76" OpenIDE-Module-Name="G-BASHWARE CamerAim" OpenIDE-Module-Requires="org.openide.modules.ModuleFormat1" OpenIDE-Module-Short-Description="Camera crosshair and calibrated XY positioning for UGS Platform" OpenIDE-Module-Specification-Version="2.4.0"/>
+    <manifest AutoUpdate-Essential-Module="false" OpenIDE-Module="com.willwinder.ugs.platform.plugin.camera.monitor" OpenIDE-Module-Display-Category="G-BASHWARE" OpenIDE-Module-Implementation-Version="3.0.0" OpenIDE-Module-Java-Dependencies="Java &gt; 11" OpenIDE-Module-Long-Description="&lt;p&gt;CamerAim adds a height-corrected PCB view, raw video, machine axis registration and confirmed XY positioning. Includes classic fixed-offset aiming and optional live sharing through Job Manager.&lt;/p&gt;" OpenIDE-Module-Module-Dependencies="com.willwinder.ugs.platform.ugslib &gt; 2.0.0.2024.03.08.07.26, org.netbeans.api.annotations.common/1 &gt; 1.48, org.openide.awt &gt; 7.88, org.openide.windows &gt; 6.97, org.openide.util &gt; 9.28, org.openide.util.lookup &gt; 8.54, org.netbeans.modules.autoupdate.services &gt; 1.76" OpenIDE-Module-Name="G-BASHWARE CamerAim" OpenIDE-Module-Requires="org.openide.modules.ModuleFormat1" OpenIDE-Module-Short-Description="Raw and top-down USB camera aiming for UGS Platform" OpenIDE-Module-Specification-Version="3.0.0"/>
         
 
-    <message_digest algorithm="SHA-512" value="862a6443c1be06be6fcb97ad08bd2bd27136db8010a2ef28e976fc6b8bf9814fe9c7a6a9d144eacc3178a3a4560e830422027d6308f1b4fe71bbd6cea6fcc2ac"/>
+    <message_digest algorithm="SHA-512" value="602994571da15d02f2590628dda7b828611e48e1263d7bc4b70b7b9bcdc2fb7f541571a99ef49b0a31527ccf6b32adc415b506863f075a84585db23acbff1f1d"/>
 </module>
 
-<license name="36074ADE">Copyright G-BASHWARE 2012-2026
+<license name="555968FC">Copyright G-BASHWARE 2012-2027
 -----------------------------------------------------
 License terms:
 GNU General Public License v3.0 - https://www.gnu.org/licenses/gpl-3.0.html</license>
